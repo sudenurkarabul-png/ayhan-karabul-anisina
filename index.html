@@ -1,0 +1,491 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fff4f7">
+  <meta name="description" content="Ayhan Karabul'un anısına hazırlanmış bir hatıra sayfası.">
+  <title>Ayhan Karabul | Sevgiyle, özlemle</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --paper: #fff4f7;
+      --card: #fffafb;
+      --ink: #4b2334;
+      --muted: #896b78;
+      --green: #8e3657;
+      --green-dark: #641e3c;
+      --line: #efdce3;
+      --gold: #ca839d;
+      --shadow: 0 18px 55px rgba(92, 29, 55, .12);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background-color: #fff5f7;
+      background-image:
+        radial-gradient(circle, rgba(142, 54, 87, .12) 1px, transparent 1.7px),
+        radial-gradient(circle, rgba(202, 131, 157, .12) 1.2px, transparent 1.9px),
+        linear-gradient(135deg, #fff5f7 0%, #f7e2e9 48%, #fff7fa 100%);
+      background-size: 38px 38px, 62px 62px, auto;
+      color: var(--ink);
+      font-family: Georgia, "Times New Roman", serif;
+      line-height: 1.65;
+    }
+    button, input, textarea { font: inherit; }
+    .page { width: min(100% - 36px, 1040px); margin-inline: auto; }
+    .topline { height: 5px; background: linear-gradient(90deg, #651f3d, #a54268 42%, #edb9ca 76%, #fff0f5); }
+    header { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 26px 0 12px; }
+    .brand { color: var(--green); font: 600 12px/1.3 system-ui, sans-serif; letter-spacing: .18em; text-transform: uppercase; }
+    .music-link { display: flex; align-items: center; gap: 9px; max-width: 205px; padding: 6px 12px 6px 6px; border: 1px solid var(--line); border-radius: 999px; background: linear-gradient(120deg, #fffafb, #f4dce5); box-shadow: 0 7px 20px rgba(92, 29, 55, .10); color: var(--green-dark); text-decoration: none; transition: transform 220ms ease, box-shadow 220ms ease; }
+    .music-link:hover { transform: translateY(-2px); box-shadow: 0 10px 24px rgba(92, 29, 55, .17); }
+    .music-link img { display: block; width: 70px; height: 42px; border-radius: 999px; background: #fff; object-fit: contain; }
+    .music-link span { display: grid; gap: 2px; font: 600 11px/1.25 system-ui, sans-serif; }
+    .music-link small { color: var(--muted); font: 10px/1.2 system-ui, sans-serif; }
+    .music-toggle { position: fixed; z-index: 20; right: 18px; bottom: 18px; display: inline-flex; align-items: center; gap: 9px; padding: 11px 16px; border: 1px solid rgba(255,255,255,.5); border-radius: 999px; background: linear-gradient(110deg, #641e3c, #a54268 62%, #ca839d); box-shadow: 0 8px 24px rgba(92, 29, 55, .22); color: #fff; font: 600 13px/1.2 system-ui, sans-serif; cursor: pointer; }
+    .music-toggle:hover { filter: brightness(1.08); }
+    .music-toggle .music-note { font-size: 19px; line-height: 1; }
+    .hero {
+      position: relative;
+      display: grid;
+      grid-template-columns: minmax(230px, 350px) 1fr;
+      align-items: center;
+      gap: clamp(30px, 7vw, 82px);
+      padding: 48px clamp(22px, 6vw, 72px) 62px;
+      overflow: hidden;
+      border: 2px solid rgba(142, 54, 87, .55);
+      border-radius: 18px;
+      background: linear-gradient(135deg, var(--card) 0%, #fff0f4 58%, #f4dce5 100%);
+      box-shadow: var(--shadow);
+    }
+    .hero::before { content: ""; position: absolute; z-index: 1; inset: 8px; border: 1px solid rgba(202, 131, 157, .48); border-radius: 12px; pointer-events: none; }
+    .hero-copy, .hero .portrait { position: relative; z-index: 2; }
+    .hero-vine { position: absolute; z-index: 1; width: clamp(120px, 18vw, 190px); height: clamp(120px, 18vw, 190px); object-fit: contain; opacity: .42; pointer-events: none; }
+    .hero-vine.top-left { top: 0; left: 0; }
+    .hero-vine.top-right { top: 0; right: 0; transform: scaleX(-1); }
+    .hero-vine.bottom-left { bottom: 0; left: 0; transform: scaleY(-1); }
+    .hero-vine.bottom-right { bottom: 0; right: 0; transform: rotate(180deg); }
+    .portrait {
+      display: grid;
+      place-items: center;
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      overflow: hidden;
+      border: 1px solid #e7cbd5;
+      border-radius: 48% 48% 16px 16px;
+      background: linear-gradient(150deg, #f6dce5, #dca7ba 52%, #8e3657);
+      color: var(--green);
+    }
+    .portrait img { display: block; width: 100%; height: 100%; object-fit: cover; }
+    .portrait-placeholder { padding: 24px; text-align: center; }
+    .portrait-placeholder .initials { display: block; font-size: 54px; line-height: 1.1; }
+    .portrait-placeholder small { display: block; margin-top: 12px; font: 13px/1.5 system-ui, sans-serif; color: #896b78; }
+    .eyebrow { margin: 0 0 8px; color: var(--gold); font: 600 12px/1.4 system-ui, sans-serif; letter-spacing: .16em; text-transform: uppercase; }
+    .eyebrow::before, .eyebrow::after { color: #a54268; font-size: 15px; letter-spacing: 0; }
+    .eyebrow::before { content: "✧  "; }
+    .eyebrow::after { content: "  ✧"; }
+    h1 { margin: 0; font-size: clamp(38px, 6vw, 66px); font-weight: 400; line-height: 1.08; letter-spacing: -.035em; }
+    .dates { margin: 16px 0 0; color: var(--muted); font: 15px/1.5 system-ui, sans-serif; letter-spacing: .05em; }
+    .divider { width: 46px; height: 1px; margin: 28px 0 23px; background: var(--gold); }
+    .dedication { max-width: 470px; margin: 0; color: #765260; font-size: 19px; font-style: italic; }
+    nav { display: flex; flex-wrap: wrap; gap: 10px 24px; padding: 22px 2px; font: 13px/1.4 system-ui, sans-serif; }
+    nav a { color: var(--green-dark); text-decoration: none; }
+    nav a:hover, nav a:focus-visible { text-decoration: underline; text-underline-offset: 4px; }
+    main { padding-bottom: 60px; }
+    section { scroll-margin-top: 20px; }
+    .section-card {
+      position: relative;
+      margin-top: 18px;
+      padding: clamp(24px, 5vw, 46px);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: linear-gradient(135deg, var(--card) 0%, #fff4f7 100%);
+      box-shadow: 0 10px 30px rgba(92, 29, 55, .055);
+    }
+    .section-card::before { content: ""; position: absolute; top: 0; left: 34px; right: 34px; height: 2px; border-radius: 0 0 4px 4px; background: linear-gradient(90deg, transparent, #8e3657 28%, #edb9ca 72%, transparent); }
+    h2 { margin: 0 0 20px; font-size: clamp(25px, 3vw, 34px); font-weight: 400; }
+    h3 { margin: 0 0 8px; color: var(--green-dark); font-size: 18px; font-weight: 500; }
+    .lead { max-width: 660px; margin: 0; color: #765260; font-size: 17px; }
+    .story { max-width: 720px; margin-top: 14px; color: #765260; font-size: 16px; }
+    .story p { margin: 0 0 14px; }
+    .details { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 38px; margin: 0; }
+    .details div { padding: 17px 0; border-top: 1px solid var(--line); }
+    .details dt { color: var(--muted); font: 12px/1.4 system-ui, sans-serif; letter-spacing: .07em; text-transform: uppercase; }
+    .details dd { margin: 5px 0 0; font-size: 17px; }
+    .quiet-note { color: var(--muted); font: 13px/1.6 system-ui, sans-serif; }
+    .photo-carousel { position: relative; max-width: 760px; margin: 0 auto; padding: 0 48px; }
+    .photo-slide { margin: 0; overflow: hidden; border: 1px solid var(--line); border-radius: 12px; background: linear-gradient(135deg, #fff0f4, #fffafb); }
+    .photo-slide img { display: block; width: 100%; height: min(62vw, 500px); min-height: 230px; object-fit: contain; cursor: pointer; }
+    .carousel-controls { display: flex; align-items: center; justify-content: center; gap: 14px; margin-top: 16px; }
+    .carousel-arrow, .carousel-dot { display: grid; place-items: center; border: 1px solid #e3c8d3; background: #fffafb; color: var(--green-dark); cursor: pointer; }
+    .carousel-arrow { width: 40px; height: 40px; border-radius: 50%; font: 22px/1 system-ui, sans-serif; }
+    .carousel-dots { display: flex; align-items: center; justify-content: center; gap: 9px; }
+    .carousel-dot { width: 10px; height: 10px; padding: 0; border-radius: 50%; }
+    .carousel-dot[aria-current="true"] { border-color: var(--green); background: var(--green); }
+    .carousel-arrow:hover, .carousel-dot:hover { border-color: var(--green); }
+    .comment-list { display: grid; gap: 14px; margin: 0 0 30px; }
+    .comment { padding: 18px 20px; border-left: 2px solid var(--gold); border-radius: 0 10px 10px 0; background: linear-gradient(110deg, #fff1f5, #fffafb 78%); }
+    .comment p { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+    .saved-letter { margin-top: 24px; }
+    .saved-letter h3 { margin-bottom: 12px; }
+    .saved-letter p + p { margin-top: 12px; }
+    .comment cite { display: block; margin-top: 9px; color: var(--muted); font: 12px/1.4 system-ui, sans-serif; font-style: normal; }
+    form { display: grid; gap: 14px; max-width: 620px; }
+    label { display: grid; gap: 6px; color: #765260; font: 13px/1.4 system-ui, sans-serif; }
+    .consent-label { display: flex; align-items: flex-start; gap: 9px; max-width: 620px; }
+    .consent-label input[type="checkbox"] { flex: 0 0 18px; width: 18px; height: 18px; margin: 1px 0 0; padding: 0; accent-color: var(--green); }
+    input, textarea { width: 100%; padding: 12px 14px; border: 1px solid #e4c8d2; border-radius: 8px; background: #fffafb; color: var(--ink); }
+    input:focus, textarea:focus { outline: 2px solid #d99cb2; outline-offset: 1px; }
+    textarea { min-height: 112px; resize: vertical; }
+    .submit { justify-self: start; padding: 11px 20px; border: 0; border-radius: 8px; background: linear-gradient(110deg, #641e3c, #a54268 62%, #ca839d); color: #fff; cursor: pointer; font: 600 14px/1.4 system-ui, sans-serif; transition: filter 220ms ease, transform 220ms ease; }
+    .submit:hover { filter: brightness(1.08); transform: translateY(-1px); }
+    .privacy-note { max-width: 620px; margin: 10px 0 0; color: var(--muted); font: 12px/1.6 system-ui, sans-serif; }
+    footer { padding: 5px 0 34px; color: var(--muted); text-align: center; font: 12px/1.6 system-ui, sans-serif; }
+    @media (max-width: 680px) {
+      .page { width: min(100% - 24px, 520px); }
+      header { padding-top: 20px; }
+      .hero { grid-template-columns: 1fr; gap: 28px; padding: 27px 23px 34px; }
+      .portrait { width: min(100%, 265px); margin-inline: auto; }
+      .hero-copy { text-align: center; }
+      .divider { margin-inline: auto; }
+      .dedication { margin-inline: auto; }
+      nav { justify-content: center; }
+      .details { grid-template-columns: 1fr; }
+      .photo-carousel { padding-inline: 0; }
+      .photo-slide img { height: 72vw; min-height: 210px; }
+    }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+    body, body * { cursor: url("images/racer-cursor.png?v=2") 13 4, auto; }
+  </style>
+</head>
+<body>
+  <div class="topline" aria-hidden="true"></div>
+  <audio id="background-music" preload="metadata">
+    <source src="audio/ceviz-agaci.mp3" type="audio/mpeg">
+  </audio>
+  <button class="music-toggle" id="music-toggle" type="button" aria-pressed="false" aria-label="Arka plan müziğini aç">
+    <span class="music-note" aria-hidden="true">♫</span><span id="music-toggle-label">Müziği aç</span>
+  </button>
+  <div class="page">
+    <header>
+      <div class="brand">Sevgiyle anıyoruz</div>
+      <a class="music-link" href="https://open.spotify.com/track/1X3K21yupgzuMpE0ywl7Wv" target="_blank" rel="noopener noreferrer" aria-label="Cem Karaca, Ceviz Ağacı şarkısını Spotify'da aç">
+        <img src="images/cem-karaca-car.jpg" alt="">
+        <span>Cem Karaca<small>Ceviz Ağacı · Spotify</small></span>
+      </a>
+    </header>
+    <main>
+      <section class="hero" aria-labelledby="person-name">
+        <img class="hero-vine top-left" src="images/ivy-corner.png" alt="" aria-hidden="true">
+        <img class="hero-vine top-right" src="images/ivy-corner.png" alt="" aria-hidden="true">
+        <img class="hero-vine bottom-left" src="images/ivy-corner.png" alt="" aria-hidden="true">
+        <img class="hero-vine bottom-right" src="images/ivy-corner.png" alt="" aria-hidden="true">
+        <div class="portrait" id="portrait"><img src="images/ayhan-4.jpeg" alt="Ayhan Karabul'un bebeğini kucağında tuttuğu fotoğraf"></div>
+        <div class="hero-copy">
+          <p class="eyebrow">Hatırasına</p>
+          <h1 id="person-name">Ayhan Karabul</h1>
+          <p class="dates"><time datetime="1975-08-04">04.08.1975</time> — <time datetime="2020-12-15">15.12.2020</time></p>
+          <div class="divider" aria-hidden="true"></div>
+        </div>
+      </section>
+      <nav aria-label="Sayfa bölümleri">
+        <a href="#yasami">Yaşamı</a><a href="#fotograflar">Fotoğraflar</a><a href="#anilar">Anılar ve yorumlar</a>
+      </nav>
+      <section class="section-card" id="anilar">
+        <p class="eyebrow">Sevgiyle hatırlananlar</p>
+        <h2>Anılar ve güzel sözler</h2>
+        <h3>Bir anı paylaşın</h3>
+        <form id="comment-form">
+          <label for="visitor-name">Adınız</label>
+          <input id="visitor-name" name="name" maxlength="60" autocomplete="name" required>
+          <label for="visitor-message">Anınız veya güzel sözünüz</label>
+          <textarea id="visitor-message" name="message" maxlength="1000" required></textarea>
+          <label class="consent-label"><input id="memory-consent" type="checkbox" required>Adım ve yazım bu siteyi ziyaret eden herkese açık olarak gösterilsin.</label>
+          <button class="submit" type="submit">Anıyı paylaş</button>
+          <p class="privacy-note" id="comment-status" aria-live="polite">Gönderiler ortak veritabanı bağlandığında herkes tarafından görülebilecek.</p>
+        </form>
+        <article class="comment saved-letter">
+          <h3>Babam,</h3>
+          <p>Gidişine hiçbir zaman hazır değildim. Seni yeniden göreceğime inanarak veda etmedim. Keşke son bir kez sarılabilseydim, seni ne kadar sevdiğimi söyleyebilseydim. İçimde ukde kalan o veda, hiç dinmeyen bir özleme dönüştü.</p>
+          <p>Hâlâ yanına gelmeye cesaret edemiyorum. Ama beni orada beklediğini düşünmek bile içimi parçalıyor. Yıl dönümün yaklaştıkça içimdeki hüzün daha da büyüyor. Seni ziyaret edemediğim her gün için özür dilerim. Her doğum gününde seni bir kez daha kaybetmiş gibi hissediyorum.</p>
+          <p>Sensiz geçen zaman çok şey değiştirdi ama sana duyduğum özlem hiç azalmadı. Bazen rüyalarımda, bazen küçücük bir tesadüfte seni arıyorum. Hâlâ bir yerlerde beni duyduğuna, gördüğüne inanmak istiyorum.</p>
+          <p>Beni affedebildin mi bilmiyorum. Umarım biliyorsundur; seni her zaman çok sevdim, hâlâ da çok seviyorum. Sana anlatacaklarım, soracaklarım ve sana sarılmak için duyduğum özlem hiç bitmeyecek.</p>
+          <p>Üşüme olur mu? Birbirinize iyi bakın.</p>
+          <p>Çok sevgili kızın.</p>
+        </article>
+        <div class="comment-list" id="comment-list" aria-live="polite"></div>
+      </section>
+      <section class="section-card" id="yasami">
+        <p class="eyebrow">Bir ömürden hatıralar</p>
+        <h2>Yaşamı</h2>
+        <div class="story">
+          <p>Küçük yaşlardan itibaren çalışmaya başlamış, hayatı boyunca emeğiyle bir hayat kurmuştu. Çok çalıştı, çok yoruldu ve ailesine güzel bir yaşam sunabilmek için elinden gelen her şeyi yaptı. Bizim için her zaman daha iyisini isteyen, ailesine düşkün biriydi.</p>
+          <p>Bir yandan çalışmayı ve sorumluluklarını yerine getirmeyi sürdürürken bir yandan da hayatın tadını çıkarmayı severdi. Gezmek, yeni yerler keşfetmek ve güzel yemekler yemek en sevdiği şeyler arasındaydı. Bizi de yanına alır, şehir şehir gezdirir, birlikte yeni yerler görmemizi sağlardı.</p>
+          <p>Motor kullanmak da en büyük tutkularından biriydi. Hayatı boyunca çalışarak bize bir gelecek kurdu ama aynı zamanda o hayatın içinde birlikte güzel anılar biriktirmemizi de sağladı.</p>
+        </div>
+        <dl class="details" style="margin-top:24px">
+          <div><dt>Doğum tarihi</dt><dd>04.08.1975</dd></div>
+          <div><dt>Vefat tarihi</dt><dd>15.12.2020</dd></div>
+          <div><dt>Doğum yeri</dt><dd>İstanbul</dd></div>
+        </dl>
+      </section>
+      <section class="section-card" id="fotograflar">
+        <p class="eyebrow">Güzel anlardan kareler</p>
+        <h2>Fotoğraflar</h2>
+        <div class="photo-carousel" id="photo-carousel" role="group" aria-roledescription="carousel" aria-label="Ayhan Karabul'un fotoğraf galerisi">
+          <figure class="photo-slide">
+            <img id="carousel-image" src="images/ayhan-1.jpeg" alt="Ayhan Karabul'un oğlunu kucağında taşıdığı bir anı fotoğrafı" tabindex="0" role="button" aria-label="Sonraki fotoğrafı göster">
+          </figure>
+          <div class="carousel-controls">
+            <button class="carousel-arrow" id="photo-previous" type="button" aria-label="Önceki fotoğraf">‹</button>
+            <div class="carousel-dots" id="carousel-dots" aria-label="Fotoğraf seç"></div>
+            <button class="carousel-arrow" id="photo-next" type="button" aria-label="Sonraki fotoğraf">›</button>
+          </div>
+        </div>
+        <form id="photo-upload-form" style="margin:28px auto 0">
+          <label for="photo-upload">Bir fotoğraf paylaşın</label>
+          <input id="photo-upload" name="photo" type="file" accept="image/jpeg,image/png,image/webp" required>
+          <label class="consent-label"><input id="photo-consent" type="checkbox" required>Bu fotoğrafı paylaşmaya hakkım var ve fotoğraf site ziyaretçilerine açık olarak gösterilsin.</label>
+          <button class="submit" type="submit">Fotoğrafı ekle</button>
+          <p class="privacy-note" id="photo-upload-status" aria-live="polite">Fotoğraflar ortak veritabanı bağlandığında tüm ziyaretçilere açık olacak.</p>
+        </form>
+      </section>
+    </main>
+    <footer>Ayhan Karabul'un aziz hatırasına, sevgi ve özlemle.</footer>
+  </div>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabase-config.js"></script>
+  <script>
+    const supabaseReady = window.supabase
+      && typeof window.MEMORIAL_SUPABASE_URL === 'string'
+      && window.MEMORIAL_SUPABASE_URL.startsWith('https://')
+      && typeof window.MEMORIAL_SUPABASE_ANON_KEY === 'string'
+      && !window.MEMORIAL_SUPABASE_ANON_KEY.includes('PASTE_');
+    window.memorialSupabase = supabaseReady
+      ? window.supabase.createClient(window.MEMORIAL_SUPABASE_URL, window.MEMORIAL_SUPABASE_ANON_KEY)
+      : null;
+  </script>
+  <script>
+    (() => {
+      const audio = document.getElementById('background-music');
+      const button = document.getElementById('music-toggle');
+      const label = document.getElementById('music-toggle-label');
+      const startAt = 138;
+
+      function setButtonPlaying(playing) {
+        button.setAttribute('aria-pressed', String(playing));
+        button.setAttribute('aria-label', playing ? 'Arka plan müziğini durdur' : 'Arka plan müziğini aç');
+        label.textContent = playing ? 'Müziği durdur' : 'Müziği aç';
+      }
+
+      function seekToStart() {
+        if (Number.isFinite(audio.duration) && audio.duration > 0) {
+          audio.currentTime = audio.duration > startAt ? startAt : 0;
+        }
+      }
+
+      audio.addEventListener('loadedmetadata', () => {
+        seekToStart();
+        audio.play().catch(() => setButtonPlaying(false));
+      }, { once: true });
+      audio.addEventListener('play', () => setButtonPlaying(true));
+      audio.addEventListener('pause', () => setButtonPlaying(false));
+      audio.addEventListener('ended', () => {
+        seekToStart();
+        audio.play().catch(() => setButtonPlaying(false));
+      });
+      audio.addEventListener('error', () => { label.textContent = 'Müzik yüklenemedi'; });
+      button.addEventListener('click', async () => {
+        if (!audio.paused) { audio.pause(); return; }
+        if (audio.ended || audio.currentTime < startAt) seekToStart();
+        try { await audio.play(); }
+        catch (_) { label.textContent = 'Yeniden deneyin'; }
+      });
+    })();
+  </script>
+  <script>
+    (() => {
+      let photos = [
+        { src: 'images/ayhan-1.jpeg', alt: "Ayhan Karabul'un oğlunu kucağında taşıdığı bir anı fotoğrafı" },
+        { src: 'images/ayhan-2.jpeg', alt: "Ayhan Karabul'un oğluyla sofrada çekilmiş fotoğrafı" },
+        { src: 'images/ayhan-3.jpeg', alt: "Ayhan Karabul'un oğluyla çekilmiş bir fotoğraf" },
+        { src: 'images/ayhan-5.jpeg', alt: "Ayhan Karabul'un küçük kızıyla birlikte olduğu fotoğraf" },
+        { src: 'images/ayhan-6.jpeg', alt: "Ayhan Karabul'un eşiyle çekilmiş fotoğrafı" },
+        { src: 'images/ayhan-7.jpeg', alt: "Ayhan Karabul'un ailesiyle doğada çekilmiş fotoğrafı" },
+        { src: 'images/ayhan-8.jpeg', alt: "Ayhan Karabul'un ailesiyle çay içerken çekilmiş fotoğrafı" },
+        { src: 'images/ayhan-9.jpeg', alt: "Ayhan Karabul'un eşiyle doğada çekilmiş fotoğrafı" }
+      ];
+      const image = document.getElementById('carousel-image');
+      const dots = document.getElementById('carousel-dots');
+      const carousel = document.getElementById('photo-carousel');
+      const uploadForm = document.getElementById('photo-upload-form');
+      const uploadInput = document.getElementById('photo-upload');
+      const uploadStatus = document.getElementById('photo-upload-status');
+      const client = window.memorialSupabase;
+      const photoBucket = 'memorial-photos';
+      let current = 0;
+
+      function showPhoto(index) {
+        current = (index + photos.length) % photos.length;
+        const photo = photos[current];
+        image.src = photo.src;
+        image.alt = photo.alt;
+        image.setAttribute('aria-label', `Sonraki fotoğrafı göster. ${current + 1}/${photos.length}`);
+        [...dots.children].forEach((dot, i) => dot.setAttribute('aria-current', String(i === current)));
+      }
+
+      function addDot(index) {
+        const dot = document.createElement('button');
+        dot.type = 'button';
+        dot.className = 'carousel-dot';
+        dot.setAttribute('aria-label', `${index + 1}. fotoğrafı göster`);
+        dot.setAttribute('aria-current', String(index === current));
+        dot.addEventListener('click', () => showPhoto(index));
+        dots.append(dot);
+      }
+      photos.forEach((photo, index) => addDot(index));
+      document.getElementById('photo-previous').addEventListener('click', () => showPhoto(current - 1));
+      document.getElementById('photo-next').addEventListener('click', () => showPhoto(current + 1));
+      image.addEventListener('click', () => showPhoto(current + 1));
+      image.addEventListener('keydown', event => {
+        if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); showPhoto(current + 1); }
+      });
+      carousel.addEventListener('keydown', event => {
+        if (event.key === 'ArrowRight') showPhoto(current + 1);
+        if (event.key === 'ArrowLeft') showPhoto(current - 1);
+      });
+      showPhoto(0);
+
+      async function loadSharedPhotos() {
+        if (!client) {
+          uploadStatus.textContent = 'Ortak fotoğraf paylaşımı için veritabanı bağlantısı henüz kurulmadı.';
+          return;
+        }
+        const { data, error } = await client.from('memorial_photos').select('object_path').order('created_at', { ascending: false }).limit(100);
+        if (error) {
+          uploadStatus.textContent = 'Fotoğraflar yüklenemedi. Veritabanı ayarlarını kontrol edin.';
+          return;
+        }
+        data.forEach(photo => {
+          const { data: publicFile } = client.storage.from(photoBucket).getPublicUrl(photo.object_path);
+          photos.push({ src: publicFile.publicUrl, alt: 'Ziyaretçiler tarafından paylaşılan bir aile fotoğrafı' });
+          addDot(photos.length - 1);
+        });
+        uploadStatus.textContent = 'Eklenen fotoğraflar tüm ziyaretçilere açık olarak gösterilir.';
+      }
+      loadSharedPhotos().catch(() => {
+        uploadStatus.textContent = 'Fotoğraflar yüklenemedi. Sunucu bağlantısını kontrol edin.';
+      });
+
+      uploadForm.addEventListener('submit', async event => {
+        event.preventDefault();
+        const file = uploadInput.files && uploadInput.files[0];
+        const button = uploadForm.querySelector('button[type="submit"]');
+        if (!client) {
+          uploadStatus.textContent = 'Ortak fotoğraf paylaşımı için önce Supabase bağlantısı kurulmalı.';
+          return;
+        }
+        if (!file || !['image/jpeg', 'image/png', 'image/webp'].includes(file.type)) {
+          uploadStatus.textContent = 'Lütfen JPG, PNG veya WebP biçiminde bir fotoğraf seçin.';
+          return;
+        }
+        if (file.size > 10 * 1024 * 1024) {
+          uploadStatus.textContent = 'Dosya boyutu 10 MB’tan küçük olmalı.';
+          return;
+        }
+        button.disabled = true;
+        uploadStatus.textContent = 'Fotoğraf yükleniyor…';
+        try {
+          const extension = { 'image/jpeg': 'jpg', 'image/png': 'png', 'image/webp': 'webp' }[file.type];
+          const randomPart = window.crypto && crypto.randomUUID ? crypto.randomUUID() : Math.random().toString(36).slice(2);
+          const filePath = `${Date.now()}-${randomPart}.${extension}`;
+          const { data: uploaded, error: uploadError } = await client.storage.from(photoBucket).upload(filePath, file, {
+            cacheControl: '3600',
+            contentType: file.type,
+            upsert: false
+          });
+          if (uploadError) throw uploadError;
+          const { error: recordError } = await client.from('memorial_photos').insert({ object_path: uploaded.path });
+          if (recordError) throw recordError;
+          const { data: publicFile } = client.storage.from(photoBucket).getPublicUrl(uploaded.path);
+          photos.push({ src: publicFile.publicUrl, alt: 'Ziyaretçiler tarafından paylaşılan bir aile fotoğrafı' });
+          addDot(photos.length - 1);
+          showPhoto(photos.length - 1);
+          uploadStatus.textContent = 'Fotoğraf eklendi ve tüm ziyaretçilere açıldı.';
+          uploadForm.reset();
+        } catch (_) {
+          uploadStatus.textContent = 'Fotoğraf eklenemedi. Sunucu ve depolama ayarlarını kontrol edin.';
+        } finally {
+          button.disabled = false;
+        }
+      });
+    })();
+  </script>
+  <script>
+    (() => {
+      const list = document.getElementById('comment-list');
+      const form = document.getElementById('comment-form');
+      const status = document.getElementById('comment-status');
+      const client = window.memorialSupabase;
+
+      function render(memories) {
+        list.replaceChildren();
+        memories.forEach(item => {
+          const article = document.createElement('article');
+          article.className = 'comment';
+          const message = document.createElement('p');
+          message.textContent = item.message;
+          const author = document.createElement('cite');
+          author.textContent = item.name;
+          article.append(message, author);
+          list.append(article);
+        });
+      }
+
+      async function loadMemories() {
+        if (!client) {
+          status.textContent = 'Ortak anı paylaşımı için veritabanı bağlantısı henüz kurulmadı.';
+          return;
+        }
+        const { data, error } = await client.from('memories').select('name,message,created_at').order('created_at', { ascending: false }).limit(100);
+        if (error) {
+          status.textContent = 'Anılar yüklenemedi. Veritabanı ayarlarını kontrol edin.';
+          return;
+        }
+        render(data || []);
+        status.textContent = 'Paylaştığınız ad ve anı tüm ziyaretçilere açık olarak gösterilir.';
+      }
+
+      loadMemories().catch(() => {
+        status.textContent = 'Anılar yüklenemedi. Sunucu bağlantısını kontrol edin.';
+      });
+      form.addEventListener('submit', async event => {
+        event.preventDefault();
+        if (!client) {
+          status.textContent = 'Ortak anı paylaşımı için önce Supabase bağlantısı kurulmalı.';
+          return;
+        }
+        const data = new FormData(form);
+        const name = String(data.get('name') || '').trim();
+        const message = String(data.get('message') || '').trim();
+        if (!name || !message) return;
+        const button = form.querySelector('button[type="submit"]');
+        button.disabled = true;
+        status.textContent = 'Anınız gönderiliyor…';
+        try {
+          const { error } = await client.from('memories').insert({ name, message });
+          if (error) throw error;
+          form.reset();
+          await loadMemories();
+          status.textContent = 'Anınız eklendi ve tüm ziyaretçilere açıldı.';
+        } catch (_) {
+          status.textContent = 'Anınız gönderilemedi. Sunucu ayarlarını kontrol edin.';
+        } finally {
+          button.disabled = false;
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
